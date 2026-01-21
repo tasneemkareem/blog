@@ -1,6 +1,21 @@
-# batublog
+# Batus Blog
 
-This template should help get you started developing with Vue 3 in Vite.
+A simple blog application built with Vue 3, Firebase Authentication, and Tailwind CSS.
+
+## Features
+
+- 🔐 User authentication (Login & Register) with Firebase
+- 📝 Blog posts display for authenticated users
+- 🎨 Modern UI with Tailwind CSS
+- 🚀 Built with Vite for fast development
+
+## Tech Stack
+
+- Vue 3
+- Vue Router
+- Firebase Authentication
+- Tailwind CSS
+- Vite
 
 ## Recommended IDE Setup
 
