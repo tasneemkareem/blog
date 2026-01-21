@@ -1,17 +1,15 @@
 import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router'
-import {onAuthstatechanged} from 'firebase/auth';
-import{auth}from './firebase/config';
-let app;
-onAuthstatechanged(auth,()=>{
+import { onAuthStateChanged } from 'firebase/auth'
+import { auth } from './firebase/config'
 
+let app
 
-if(!app){
-const app = createApp(App)
-
-app.use(router)
-
-app.mount('#app')
-}
+onAuthStateChanged(auth, () => {
+  if (!app) {
+    app = createApp(App)
+    app.use(router)
+    app.mount('#app')
+  }
 })

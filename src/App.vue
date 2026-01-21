@@ -1,14 +1,8 @@
 <script setup>
-import ResisterView from "./Views/ResisterView.vue";
-
-
-
 </script>
+
 <template>
-
-<resister-view/>
-
-
+  <router-view />
 </template>
 
 <style scoped></style>

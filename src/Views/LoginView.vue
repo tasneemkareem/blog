@@ -12,31 +12,30 @@
   const  router = useRouter();
   const errmassage=ref("");
 
-  const login =  async () =>{
+  const login = async () => {
+    errmassage.value = "";
 
+    if (email.value == null || email.value === "") {
+      errmassage.value = "Please enter a valid email";
+      return;
+    }
 
-if(email.value==null){
-  errmassage.value = "please enter valid Email"
-  return;
+    if (password.value == null || password.value === "") {
+      errmassage.value = "Please enter a valid password";
+      return;
+    }
 
-}
+    if (password.value.length < 6) {
+      errmassage.value = "Password should be at least 6 characters";
+      return;
+    }
 
-if(password.value==null){
-  errmassage.value = "please enter valid password"
-  return;
-
-}
-
-if(password.value.length <= 6){
-  errmassage.value = "password should be t least 6 characters"
-  return;
-
-}
-
-
-
-  await signInWithEmailAndPassword(auth, email.value, password.value);
-  router.push('/home');
+    try {
+      await signInWithEmailAndPassword(auth, email.value, password.value);
+      router.push('/home');
+    } catch (error) {
+      errmassage.value = error.message || "Login failed. Please try again.";
+    }
   }
 
 </script>
@@ -49,6 +48,9 @@ if(password.value.length <= 6){
       </h1>
 
       <form @submit.prevent="login" class="space-y-4">
+        <div v-if="errmassage" class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded text-sm">
+          {{ errmassage }}
+        </div>
         <div>
           <label
             for="email"
